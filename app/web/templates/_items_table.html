@@ -1,0 +1,48 @@
+<section class="rounded-xl bg-white border border-border-subtle p-5" data-section="items">
+  <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+    <h2 class="text-lg font-semibold">{{ t('items.heading') }}</h2>
+    <button type="button" data-act="add-item" class="text-sm px-3 py-1.5 rounded-md border border-border-subtle hover:bg-surface-low">{{ t('items.add') }}</button>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-ink-500">
+          <th class="py-1 pr-2 w-1/2">{{ t('items.col_name') }}</th>
+          <th class="py-1 px-2 w-20">{{ t('items.col_qty') }}</th>
+          <th class="py-1 px-2 w-20">{{ t('items.col_unit') }}</th>
+          <th class="py-1 px-2 w-28">{{ t('items.col_price') }}</th>
+          <th class="py-1 pl-2 w-8"></th>
+        </tr>
+      </thead>
+      <tbody data-items-body>
+      </tbody>
+    </table>
+  </div>
+
+  <template data-item-template>
+    <tr class="border-t border-border-subtle">
+      <td class="py-1 pr-2"><input name="item.name" type="text" required class="w-full px-2 py-1.5 rounded-md border border-border-subtle focus:border-primary focus:outline-none"></td>
+      <td class="py-1 px-2"><input name="item.quantity" type="number" step="0.001" min="0.001" required value="1" class="w-full px-2 py-1.5 rounded-md border border-border-subtle focus:border-primary focus:outline-none"></td>
+      <td class="py-1 px-2"><input name="item.unit" type="text" required value="{{ t('items.col_unit') }}" class="w-full px-2 py-1.5 rounded-md border border-border-subtle focus:border-primary focus:outline-none"></td>
+      <td class="py-1 px-2"><input name="item.price" type="number" step="0.01" min="0" required class="w-full px-2 py-1.5 rounded-md border border-border-subtle focus:border-primary focus:outline-none"></td>
+      <td class="py-1 pl-2 text-center"><button type="button" data-act="del-item" class="text-ink-400 hover:text-red-600 text-lg leading-none">×</button></td>
+    </tr>
+  </template>
+
+  <div class="mt-4 flex items-center gap-4 flex-wrap text-sm">
+    <label class="inline-flex items-center gap-2">
+      <input name="with_vat" type="checkbox" class="rounded border-border-subtle">
+      <span>{{ t('items.with_vat') }}</span>
+    </label>
+    <label class="inline-flex items-center gap-2">
+      <span>{{ t('items.vat_rate') }}</span>
+      <input name="vat_rate" type="number" step="0.1" min="0" max="100" value="12" class="w-20 px-2 py-1 rounded-md border border-border-subtle">
+    </label>
+    <div class="ml-auto text-right">
+      <div>{{ t('items.subtotal') }}: <strong data-total-subtotal>0,00 ₸</strong></div>
+      <div data-total-vat-row class="hidden">{{ t('items.vat') }}: <strong data-total-vat>0,00 ₸</strong></div>
+      <div class="text-base">{{ t('items.grand') }}: <strong data-total-grand>0,00 ₸</strong></div>
+    </div>
+  </div>
+</section>

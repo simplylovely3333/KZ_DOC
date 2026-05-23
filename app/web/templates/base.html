@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('meta.title') }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t('meta.description') }}{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2218%22 y=%2210%22 width=%2264%22 height=%2280%22 rx=%228%22 fill=%22%23004B57%22/><rect x=%2230%22 y=%2228%22 width=%2240%22 height=%224%22 fill=%22white%22/><rect x=%2230%22 y=%2240%22 width=%2240%22 height=%224%22 fill=%22white%22/><rect x=%2230%22 y=%2252%22 width=%2228%22 height=%224%22 fill=%22white%22/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            primary: { DEFAULT: '#004B57', dark: '#00333C', container: '#004B57', 50: '#E5F1F3', 100: '#C9DEE2', 500: '#006970', 600: '#004B57', 700: '#00333C' },
+            secondary: { DEFAULT: '#0D9488', 50: '#7AF1FC', 100: '#B2ECFA' },
+            surface: { DEFAULT: '#F8FAFC', off: '#F8FAFC', low: '#EFF4FF', container: '#E5EEFF', variant: '#D3E4FE' },
+            ink: { DEFAULT: '#0F172A', 700: '#0F172A', 500: '#475569', 400: '#64748B' },
+            'border-subtle': '#E2E8F0',
+          },
+          borderRadius: { DEFAULT: '0.25rem', sm: '0.125rem', md: '0.375rem', lg: '0.5rem', xl: '0.75rem' },
+          letterSpacing: { tightish: '-0.02em' },
+          boxShadow: { elev1: '0 1px 2px rgba(15, 23, 42, 0.04)', elev2: '0 4px 12px rgba(0, 75, 87, 0.08)' },
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-surface-off text-ink font-sans antialiased min-h-screen flex flex-col">
+
+<header class="bg-white border-b border-border-subtle">
+  <div class="max-w-[1200px] mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-bold text-lg tracking-tightish text-ink">
+      <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-primary text-white text-xs font-bold">IP</span>
+      IP Docs
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm">
+      {% set nav = [('/', 'home', t('nav.documents')), ('/#features', 'features', t('nav.features')), ('/#faq', 'faq', t('nav.faq'))] %}
+      {% for href, key, label in nav %}
+      <a href="{{ href }}"
+         class="text-ink-500 hover:text-ink transition {% if active == key %}text-ink font-medium underline underline-offset-4{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="inline-flex rounded-md border border-border-subtle bg-white overflow-hidden text-xs font-medium">
+        {% for code in locales %}
+        <a href="/lang/{{ code }}"
+           class="px-2.5 h-8 inline-flex items-center {% if locale == code %}bg-primary text-white{% else %}text-ink-500 hover:bg-surface-low{% endif %}"
+           title="{{ t('meta.lang_label_' ~ code) }}">{{ code|upper }}</a>
+        {% endfor %}
+      </div>
+      <a href="/invoice" class="hidden sm:inline-flex items-center px-4 h-9 rounded-md bg-primary-dark text-white text-sm font-medium hover:bg-primary transition">{{ t('nav.create_cta') }}</a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-white border-t border-border-subtle mt-10">
+  <div class="max-w-[1200px] mx-auto px-5 lg:px-10 py-10">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm">
+      <a href="#" class="text-ink-500 hover:text-ink">{{ t('footer.link_compliance') }}</a>
+      <a href="#" class="text-ink-500 hover:text-ink">{{ t('footer.link_tax') }}</a>
+      <a href="#" class="text-ink-500 hover:text-ink">{{ t('footer.link_bilingual') }}</a>
+      <a href="#" class="text-ink-500 hover:text-ink">{{ t('footer.link_digital') }}</a>
+    </div>
+    <div class="mt-8 pt-6 border-t border-border-subtle flex flex-wrap items-end justify-between gap-4 text-xs text-ink-400">
+      <div>
+        <div class="font-bold text-ink-700 text-sm mb-1">IP Docs</div>
+        {{ t('footer.copyright') }}
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-1 items-center">
+        <a href="#" class="hover:text-ink">{{ t('footer.terms') }}</a>
+        <a href="#" class="hover:text-ink">{{ t('footer.privacy') }}</a>
+        <a href="#" class="hover:text-ink">{{ t('footer.contact') }}</a>
+        <span class="text-ink-400">·</span>
+        {% for code in locales %}
+        <a href="/lang/{{ code }}" class="hover:text-ink {% if locale == code %}underline text-ink-700{% endif %}">{{ t('meta.lang_label_' ~ code) }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="mt-6 text-xs text-ink-400 leading-relaxed max-w-3xl">
+      {{ t('footer.disclaimer')|safe }}
+    </p>
+  </div>
+</footer>
+
+<script>
+  window.I18N = {
+    saved: {{ t('toast.saved') | tojson }},
+    save_failed: {{ t('toast.save_failed') | tojson }},
+    no_saved: {{ t('toast.no_saved') | tojson }},
+    load_failed: {{ t('toast.load_failed') | tojson }},
+    filled: {{ t('toast.filled') | tojson }},
+    pdf_ready: {{ t('toast.pdf_ready') | tojson }},
+    pdf_failed: {{ t('toast.pdf_failed') | tojson }},
+    server_error: {{ t('toast.server_error') | tojson }},
+    validation: {{ t('toast.validation') | tojson }},
+    submit: {{ t('form.submit') | tojson }},
+    submitting: {{ t('form.submitting') | tojson }}
+  };
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

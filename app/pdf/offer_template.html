@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Договор-оферта от {{ doc.offer_date | date_ru }}</title>
+</head>
+<body>
+
+<h1 class="title-center">ДОГОВОР ПУБЛИЧНОЙ ОФЕРТЫ</h1>
+
+<div class="offer-place">
+  г. Алматы &nbsp;·&nbsp; {{ doc.offer_date | date_ru }}
+</div>
+
+<p class="offer-preamble">
+  {{ doc.seller.name }}, ИИН {{ doc.seller.iin }}{% if doc.seller.bin %}, БИН {{ doc.seller.bin }}{% endif %}
+  (далее — «Исполнитель»), действующий на основании свидетельства о регистрации в качестве индивидуального предпринимателя,
+  настоящим публикует данный договор как публичную оферту в адрес любого лица (далее — «Заказчик»),
+  заинтересованного в получении услуг Исполнителя, на условиях, изложенных ниже.
+</p>
+
+<h2 class="offer-section">1. Предмет договора</h2>
+<p>1.1. Исполнитель обязуется оказать Заказчику услуги: {{ doc.subject }}</p>
+<p>1.2. Перечень услуг:</p>
+<ul class="services">
+  {% for s in doc.services %}
+  <li>{{ s }}</li>
+  {% endfor %}
+</ul>
+
+<h2 class="offer-section">2. Стоимость и порядок расчётов</h2>
+<p>2.1. {{ doc.price_terms }}</p>
+<p>2.2. Способ оплаты: {{ doc.payment_method }}</p>
+<p>2.3. Акцептом настоящей оферты является внесение Заказчиком оплаты в адрес Исполнителя.
+С момента поступления денежных средств на счёт Исполнителя договор считается заключённым.</p>
+
+<h2 class="offer-section">3. Порядок и сроки оказания услуг</h2>
+<p>3.1. {{ doc.delivery_terms }}</p>
+
+<h2 class="offer-section">4. Права и обязанности сторон</h2>
+<p>4.1. Исполнитель обязуется оказать услуги надлежащего качества в согласованные сроки.</p>
+<p>4.2. Заказчик обязуется своевременно произвести оплату и предоставить Исполнителю всю информацию, необходимую для оказания услуг.</p>
+<p>4.3. Исполнитель вправе отказаться от оказания услуг в случае нарушения Заказчиком условий настоящего договора.</p>
+
+<h2 class="offer-section">5. Ответственность сторон</h2>
+<p>5.1. За неисполнение или ненадлежащее исполнение обязательств стороны несут ответственность в соответствии с законодательством Республики Казахстан.</p>
+<p>5.2. Споры, не урегулированные путём переговоров, подлежат разрешению в судебном порядке по месту нахождения Исполнителя.</p>
+
+<h2 class="offer-section">6. Срок действия</h2>
+<p>6.1. Настоящая оферта действует с {{ doc.offer_date | date_ru }} до её отзыва Исполнителем.</p>
+<p>6.2. Договор, заключённый путём акцепта оферты, действует до полного исполнения сторонами своих обязательств.</p>
+
+<h2 class="offer-section">7. Реквизиты Исполнителя</h2>
+<table class="offer-reqs">
+  <tr><td class="rlbl">Наименование:</td><td>{{ doc.seller.name }}</td></tr>
+  <tr><td class="rlbl">ИИН:</td><td>{{ doc.seller.iin }}</td></tr>
+  {% if doc.seller.bin %}<tr><td class="rlbl">БИН:</td><td>{{ doc.seller.bin }}</td></tr>{% endif %}
+  <tr><td class="rlbl">Адрес:</td><td>{{ doc.seller.address }}</td></tr>
+  <tr><td class="rlbl">Банк:</td><td>{{ doc.seller.bank_name }}</td></tr>
+  <tr><td class="rlbl">БИК:</td><td>{{ doc.seller.bik }}</td></tr>
+  <tr><td class="rlbl">ИИК:</td><td>{{ doc.seller.iik }}</td></tr>
+  <tr><td class="rlbl">КБЕ:</td><td>{{ doc.seller.kbe }}</td></tr>
+  {% if doc.seller.phone %}<tr><td class="rlbl">Телефон:</td><td>{{ doc.seller.phone }}</td></tr>{% endif %}
+  {% if doc.seller.email %}<tr><td class="rlbl">E-mail:</td><td>{{ doc.seller.email }}</td></tr>{% endif %}
+</table>
+
+<div class="signatures">
+  <div class="sign-row">
+    Исполнитель <span class="line"></span> / {{ doc.seller.name }} /
+    <span class="stamp">М.П.</span>
+  </div>
+</div>
+
+<div class="footer-note">
+  Документ сгенерирован через KZ Docs.
+</div>
+
+</body>
+</html>

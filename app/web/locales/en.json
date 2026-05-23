@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "IP Docs — documents for Kazakhstan individual entrepreneurs",
+    "description": "Professional invoices, work acts and service contracts for individual entrepreneurs in Kazakhstan. PDF in 30 seconds, no signup.",
+    "lang_label_ru": "Русский",
+    "lang_label_en": "English",
+    "lang_label_kk": "Қазақша"
+  },
+  "nav": {
+    "documents": "Documents",
+    "features": "Features",
+    "faq": "FAQ",
+    "create_cta": "Create Document"
+  },
+  "hero": {
+    "badge": "Compliant with KZ Tax Code 2024",
+    "title_line1": "Generate Documents",
+    "title_line2": "for your IP in Seconds",
+    "body": "Professional <strong>Invoices</strong>, <strong>Work Acts</strong> and <strong>Service Contracts</strong> designed specifically for individual entrepreneurs in Kazakhstan. Fast, free, and trilingual.",
+    "cta_primary": "Create Document",
+    "cta_secondary": "View Examples",
+    "mock_label": "Invoice / Счёт"
+  },
+  "docs": {
+    "heading_primary": "Choose Your Document",
+    "heading_secondary": "Құжат таңдаңыз",
+    "subheading": "Select the type of document you need to generate right now.",
+    "generate": "Generate / Жасау",
+    "invoice": {
+      "title": "Invoice",
+      "subtitle_secondary": "Счёт на оплату / Төлем шоты",
+      "desc": "Create professional invoices for your clients with automatic tax calculation and bilingual labels."
+    },
+    "act": {
+      "title": "Work Act",
+      "subtitle_secondary": "Акт выполненных работ / Орындалған жұмыс актісі",
+      "desc": "Generate the legally required completion certificate for services provided to corporate clients."
+    },
+    "offer": {
+      "title": "Service Contract",
+      "subtitle_secondary": "Договор оказания услуг / Қызмет көрсету шарты",
+      "desc": "A compliant standard contract template to protect your rights as an individual entrepreneur."
+    }
+  },
+  "features": {
+    "bilingual": {
+      "title": "Bilingual Support (RU/KZ)",
+      "desc": "All documents are generated with both Kazakh and Russian translations side-by-side, ensuring full compliance and accessibility.",
+      "tag_kk": "Қазақша",
+      "tag_ru": "Русский"
+    },
+    "no_registration": {
+      "title": "No Registration",
+      "desc": "Start generating instantly without sharing your email or password. Privacy first."
+    },
+    "free": {
+      "title": "Free Forever",
+      "desc": "Our core document generation tool will always be free for individual entrepreneurs."
+    },
+    "compliant": {
+      "title": "Legally Compliant",
+      "desc": "Templates updated regularly to match the latest Ministry of Finance standards."
+    },
+    "trusted": {
+      "title": "Trusted by 5,000+ IPs",
+      "desc": "From freelance designers to logistics companies, IP Docs is the go-to utility for hassle-free paperwork in Kazakhstan."
+    }
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "q1": "Where is my data stored?",
+    "a1": "Your details live in your browser's localStorage. They are sent to the server only at the moment of PDF generation and forgotten right after. Logs never contain IIN/IIK.",
+    "q2": "Will the document be accepted by my client's accountant?",
+    "a2": "The work act follows Form R-1 (Order of the Ministry of Finance № 562). The invoice follows the typical KZ format with full bank details.",
+    "q3": "Is it free?",
+    "a3": "Yes. No signup, no limits, no subscriptions.",
+    "q4": "What about VAT and ESF?",
+    "a4": "ESF can only be issued through esf.gov.kz. Here you get invoices, R-1 acts and service contracts.",
+    "q5": "Are these documents legally valid?",
+    "a5": "Yes. Legal validity comes from accurate details and signatures of both parties — not from the tool that generated the PDF. Our Work Act follows the structure mandated by Order № 562 of the MoF RK, and the IIN/BIN checksum and IIK IBAN format are validated server-side. The service does not replace the ESF system for VAT taxpayers and does not apply a qualified e-signature — use egov.kz for that. We recommend reviewing the template with your client's accountant before bulk use."
+  },
+  "footer": {
+    "link_compliance": "RK Compliance",
+    "link_tax": "2024 Tax Code",
+    "link_bilingual": "Bilingual Standard",
+    "link_digital": "KZ Digital Law",
+    "copyright": "© 2026 IP Docs Kazakhstan. All rights reserved. Not a government entity.",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "contact": "Contact",
+    "language": "Interface language",
+    "disclaimer": "Documents generated here are standard payment and accounting documents. For electronic VAT invoices (ESF) use the state system at <a class=\"underline hover:text-ink\" href=\"https://esf.gov.kz\" target=\"_blank\" rel=\"noopener\">esf.gov.kz</a>. This site is not affiliated with the State Revenue Committee. Your details are only stored in your browser (localStorage)."
+  },
+  "form": {
+    "back": "← Back to documents",
+    "submit": "Download PDF",
+    "submitting": "Generating PDF…"
+  },
+  "form_invoice": {
+    "title": "Invoice",
+    "subtitle_secondary": "Счёт на оплату",
+    "intro": "Fill in the details and download a ready PDF.",
+    "section": "Invoice details",
+    "number": "Invoice number",
+    "date": "Invoice date",
+    "basis": "Basis",
+    "basis_default": "Per oral agreement",
+    "due": "Due date (optional)"
+  },
+  "form_act": {
+    "title": "Work Act",
+    "subtitle_secondary": "Акт выполненных работ",
+    "intro": "Form R-1 per Order of the MoF RK № 562.",
+    "section": "Act details",
+    "number": "Act number",
+    "date": "Act date",
+    "contract": "Underlying contract",
+    "contract_placeholder": "Contract № 1 of 01.05.2026",
+    "no_complaints": "Works performed without complaints"
+  },
+  "form_offer": {
+    "title": "Service Contract",
+    "subtitle_secondary": "Договор-оферта",
+    "intro": "Public service contract template. Acceptance = payment.",
+    "section": "Offer terms",
+    "date": "Offer date",
+    "subject": "Subject",
+    "subject_placeholder": "consulting services in the field of...",
+    "services": "List of services",
+    "add_service": "+ Service",
+    "price_terms": "Pricing and settlement order",
+    "price_terms_placeholder": "Service price is determined individually in each invoice...",
+    "payment_method": "Payment method",
+    "payment_method_placeholder": "Bank transfer to the Contractor's account within 5 business days.",
+    "delivery_terms": "Order and timing of service delivery",
+    "delivery_terms_placeholder": "Services are delivered within N days after payment is received..."
+  },
+  "seller": {
+    "heading": "Supplier (IP)",
+    "save": "Save my details",
+    "load": "Load my details",
+    "name": "Legal name (IP Ivanov I.I.)",
+    "iin": "IIN (12 digits)",
+    "bin": "BIN (optional, 12 digits)",
+    "bank": "Bank",
+    "bank_placeholder": "Kaspi Bank JSC",
+    "bik": "BIC (8 chars)",
+    "iik": "IIK (KZ + 18 chars)",
+    "kbe": "KBe",
+    "phone": "Phone (optional)",
+    "address": "Address",
+    "email": "Email (optional)"
+  },
+  "buyer": {
+    "heading": "Buyer / Client",
+    "name": "Legal name",
+    "name_placeholder": "LLP or IP Client",
+    "bin_or_iin": "BIN / IIN (12 digits)",
+    "address": "Address"
+  },
+  "items": {
+    "heading": "Line items",
+    "add": "+ Add",
+    "col_name": "Description",
+    "col_qty": "Qty",
+    "col_unit": "Unit",
+    "col_price": "Price, ₸",
+    "with_vat": "With VAT",
+    "vat_rate": "Rate, %",
+    "subtotal": "Subtotal",
+    "vat": "VAT",
+    "grand": "Total"
+  },
+  "toast": {
+    "saved": "Details saved to browser",
+    "save_failed": "Failed to save",
+    "no_saved": "No saved details yet",
+    "load_failed": "Failed to read saved data",
+    "filled": "Fields populated: {count}",
+    "pdf_ready": "PDF is ready",
+    "pdf_failed": "Failed to generate PDF: {message}",
+    "server_error": "Server error: {status}",
+    "validation": "Validation error"
+  }
+}

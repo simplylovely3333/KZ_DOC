@@ -1,0 +1,58 @@
+<section class="rounded-xl bg-white border border-border-subtle p-5" data-section="seller">
+  <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+    <h2 class="text-lg font-semibold">{{ t('seller.heading') }}</h2>
+    <div class="flex gap-2 text-sm">
+      <button type="button" data-act="seller-load" class="px-3 py-1.5 rounded-md border border-border-subtle hover:bg-surface-low">{{ t('seller.load') }}</button>
+      <button type="button" data-act="seller-save" class="px-3 py-1.5 rounded-md border border-primary bg-primary text-white hover:bg-primary-dark">{{ t('seller.save') }}</button>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-3">
+    <label class="block sm:col-span-2">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.name') }}</span>
+      <input name="seller.name" type="text" required class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.iin') }}</span>
+      <input name="seller.iin" type="text" inputmode="numeric" pattern="\d{12}" required class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.bin') }}</span>
+      <input name="seller.bin" type="text" inputmode="numeric" pattern="\d{12}" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.bank') }}</span>
+      <input name="seller.bank_name" type="text" required placeholder="{{ t('seller.bank_placeholder') }}" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.bik') }}</span>
+      <input name="seller.bik" type="text" required placeholder="CASPKZKA" maxlength="8" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none uppercase">
+    </label>
+
+    <label class="block sm:col-span-2">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.iik') }}</span>
+      <input name="seller.iik" type="text" required placeholder="KZ75 125K ZT10 0130 0335" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none uppercase font-mono tracking-wide">
+    </label>
+
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.kbe') }}</span>
+      <input name="seller.kbe" type="text" value="19" maxlength="2" pattern="\d{2}" required class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+    <label class="block">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.phone') }}</span>
+      <input name="seller.phone" type="text" placeholder="+7 701 ..." class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+
+    <label class="block sm:col-span-2">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.address') }}</span>
+      <input name="seller.address" type="text" required class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+
+    <label class="block sm:col-span-2">
+      <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('seller.email') }}</span>
+      <input name="seller.email" type="email" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+    </label>
+  </div>
+</section>

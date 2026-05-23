@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Счёт на оплату № {{ doc.invoice_number }}</title>
+</head>
+<body>
+
+<div class="notice">
+  Внимание! Оплата данного счёта означает согласие с условиями поставки товара/оказания услуг.
+  Уведомление об оплате обязательно, в противном случае не гарантируется наличие товара/услуги на складе.
+</div>
+
+<table class="bank-table">
+  <tr>
+    <td class="receiver" rowspan="3">
+      <div class="label">Получатель:</div>
+      <div>
+        <strong>{{ doc.seller.name }}</strong><br>
+        ИИН: {{ doc.seller.iin }}{% if doc.seller.bin %}, БИН: {{ doc.seller.bin }}{% endif %}<br>
+        {{ doc.seller.address }}
+      </div>
+    </td>
+    <td><span class="label">ИИК:</span> <strong>{{ doc.seller.iik }}</strong></td>
+  </tr>
+  <tr>
+    <td><span class="label">Банк:</span> {{ doc.seller.bank_name }} &nbsp;&nbsp; <span class="label">БИК:</span> <strong>{{ doc.seller.bik }}</strong></td>
+  </tr>
+  <tr>
+    <td><span class="label">КБЕ:</span> {{ doc.seller.kbe }}{% if doc.seller.phone %} &nbsp;&nbsp; <span class="label">Тел.:</span> {{ doc.seller.phone }}{% endif %}</td>
+  </tr>
+</table>
+
+<h1>Счёт на оплату № {{ doc.invoice_number }} от {{ doc.invoice_date | date_ru }}</h1>
+
+<table class="parties">
+  <tr>
+    <td class="role">Поставщик:</td>
+    <td>{{ doc.seller.name }}, ИИН {{ doc.seller.iin }}{% if doc.seller.bin %}, БИН {{ doc.seller.bin }}{% endif %}, {{ doc.seller.address }}{% if doc.seller.phone %}, тел. {{ doc.seller.phone }}{% endif %}</td>
+  </tr>
+  <tr>
+    <td class="role">Покупатель:</td>
+    <td>{{ doc.buyer.name }}, БИН/ИИН {{ doc.buyer.bin_or_iin }}, {{ doc.buyer.address }}</td>
+  </tr>
+</table>
+
+<div class="basis"><strong>Основание:</strong> {{ doc.basis }}</div>
+
+<table class="items">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Наименование</th>
+      <th>Кол-во</th>
+      <th>Ед.</th>
+      <th>Цена</th>
+      <th>Сумма</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in doc.items %}
+    <tr>
+      <td class="idx">{{ loop.index }}</td>
+      <td>{{ item.name }}</td>
+      <td class="num">{{ item.quantity | money }}</td>
+      <td class="unit">{{ item.unit }}</td>
+      <td class="amount">{{ item.price | money }} ₸</td>
+      <td class="amount">{{ item.total | money }} ₸</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="totals">
+  <div class="row">Итого: <strong>{{ doc.subtotal | money }} ₸</strong></div>
+  {% if doc.with_vat %}
+  <div class="row">В том числе НДС {{ doc.vat_rate }}%: <strong>{{ doc.vat_amount | money }} ₸</strong></div>
+  {% else %}
+  <div class="row">Без НДС</div>
+  {% endif %}
+  <div class="row grand">Всего к оплате: {{ doc.total | money }} ₸</div>
+</div>
+
+<div class="summary">
+  Всего наименований {{ doc.items | length }}, на сумму {{ doc.total | money }} тенге.
+  <div class="in-words"><strong>Сумма прописью:</strong> {{ doc.total | words }}.</div>
+  {% if doc.payment_due %}
+  <div style="margin-top: 6pt;"><strong>Срок оплаты:</strong> до {{ doc.payment_due | date_ru }}</div>
+  {% endif %}
+</div>
+
+<div class="signatures">
+  <div class="row">
+    Поставщик <span class="line"></span> / {{ doc.seller.name }} /
+    <span class="stamp">М.П.</span>
+  </div>
+</div>
+
+<div class="footer-note">
+  Документ сгенерирован через KZ Docs. Это не электронная счёт-фактура (ЭСФ).
+  Для ЭСФ используйте esf.gov.kz.
+</div>
+
+</body>
+</html>

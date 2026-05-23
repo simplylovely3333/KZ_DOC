@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Акт выполненных работ № {{ doc.act_number }}</title>
+</head>
+<body>
+
+<div class="form-mark">Приложение к приказу Министра финансов РК от 20.12.2012 № 562 (Форма Р-1)</div>
+
+<h1 class="title-center">Акт выполненных работ (оказанных услуг)<br>
+№ {{ doc.act_number }} от {{ doc.act_date | date_ru }}</h1>
+
+<table class="parties">
+  <tr>
+    <td class="role">Исполнитель:</td>
+    <td>{{ doc.seller.name }}, ИИН {{ doc.seller.iin }}{% if doc.seller.bin %}, БИН {{ doc.seller.bin }}{% endif %}, {{ doc.seller.address }}</td>
+  </tr>
+  <tr>
+    <td class="role">Заказчик:</td>
+    <td>{{ doc.buyer.name }}, БИН/ИИН {{ doc.buyer.bin_or_iin }}, {{ doc.buyer.address }}</td>
+  </tr>
+  <tr>
+    <td class="role">Основание:</td>
+    <td>{{ doc.contract_ref }}</td>
+  </tr>
+</table>
+
+<table class="items">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Наименование работ (услуг)</th>
+      <th>Ед.</th>
+      <th>Кол-во</th>
+      <th>Цена</th>
+      <th>Стоимость</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in doc.items %}
+    <tr>
+      <td class="idx">{{ loop.index }}</td>
+      <td>{{ item.name }}</td>
+      <td class="unit">{{ item.unit }}</td>
+      <td class="num">{{ item.quantity | money }}</td>
+      <td class="amount">{{ item.price | money }} ₸</td>
+      <td class="amount">{{ item.total | money }} ₸</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="totals">
+  <div class="row">Итого: <strong>{{ doc.subtotal | money }} ₸</strong></div>
+  {% if doc.with_vat %}
+  <div class="row">В том числе НДС {{ doc.vat_rate }}%: <strong>{{ doc.vat_amount | money }} ₸</strong></div>
+  {% else %}
+  <div class="row">Без НДС</div>
+  {% endif %}
+  <div class="row grand">Всего к оплате: {{ doc.total | money }} ₸</div>
+</div>
+
+<div class="summary">
+  Всего наименований {{ doc.items | length }}, на сумму {{ doc.total | money }} тенге.
+  <div class="in-words"><strong>Сумма прописью:</strong> {{ doc.total | words }}.</div>
+</div>
+
+<div class="acceptance">
+  Сведения о приёмке работ (услуг):
+  {% if doc.no_complaints %}работы выполнены полностью и в срок, заказчик претензий по объёму, качеству и срокам оказания услуг не имеет.{% else %}работы выполнены с замечаниями (см. дополнительное соглашение).{% endif %}
+</div>
+
+<table class="sign-table">
+  <tr>
+    <td>
+      <div class="role-label">Сдал (исполнитель):</div>
+      <div class="sign-row">
+        <span class="line"></span> / {{ doc.seller.name }} /
+      </div>
+      <div class="stamp">М.П.</div>
+    </td>
+    <td>
+      <div class="role-label">Принял (заказчик):</div>
+      <div class="sign-row">
+        <span class="line"></span> / {{ doc.buyer.name }} /
+      </div>
+      <div class="stamp">М.П.</div>
+    </td>
+  </tr>
+</table>
+
+<div class="footer-note">
+  Документ сгенерирован через KZ Docs по Форме Р-1 (приказ МФ РК № 562). Это не электронная счёт-фактура (ЭСФ).
+</div>
+
+</body>
+</html>

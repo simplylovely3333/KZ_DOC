@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('form_offer.title') }} — IP Docs{% endblock %}
+
+{% block content %}
+<div class="max-w-[1200px] mx-auto px-5 lg:px-10 py-10">
+<a href="/" class="text-xs text-ink-400 hover:text-ink-700 mb-2 inline-flex items-center gap-1">{{ t('form.back') }}</a>
+<h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-1">{{ t('form_offer.title') }} <span class="text-ink-400 font-normal">/ {{ t('form_offer.subtitle_secondary') }}</span></h1>
+<p class="text-sm text-ink-500 mb-8">{{ t('form_offer.intro') }}</p>
+
+<form id="doc-form" data-endpoint="/api/generate/offer" data-filename-prefix="oferta" class="space-y-5">
+
+  {% include "_seller_fields.html" %}
+
+  <section class="rounded-xl bg-white border border-border-subtle p-5">
+    <h2 class="text-lg font-semibold mb-4">{{ t('form_offer.section') }}</h2>
+    <div class="space-y-3">
+      <label class="block">
+        <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('form_offer.date') }}</span>
+        <input name="offer_date" type="date" required data-default-today class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none">
+      </label>
+      <label class="block">
+        <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('form_offer.subject') }}</span>
+        <input name="subject" type="text" required placeholder="{{ t('form_offer.subject_placeholder') }}" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none">
+      </label>
+
+      <div data-section="services">
+        <div class="flex items-center justify-between mb-2 flex-wrap gap-3">
+          <span class="block text-sm font-medium text-ink-700">{{ t('form_offer.services') }}</span>
+          <button type="button" data-act="add-service" class="text-sm px-3 py-1 rounded-md border border-border-subtle hover:bg-surface-low">{{ t('form_offer.add_service') }}</button>
+        </div>
+        <div data-services-body class="space-y-2"></div>
+        <template data-service-template>
+          <div class="flex items-center gap-2">
+            <input name="service" type="text" required class="flex-1 px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none">
+            <button type="button" data-act="del-service" class="text-ink-400 hover:text-red-600 text-lg leading-none px-2">×</button>
+          </div>
+        </template>
+      </div>
+
+      <label class="block">
+        <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('form_offer.price_terms') }}</span>
+        <textarea name="price_terms" required rows="3" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none" placeholder="{{ t('form_offer.price_terms_placeholder') }}"></textarea>
+      </label>
+      <label class="block">
+        <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('form_offer.payment_method') }}</span>
+        <textarea name="payment_method" required rows="2" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none" placeholder="{{ t('form_offer.payment_method_placeholder') }}"></textarea>
+      </label>
+      <label class="block">
+        <span class="block text-sm font-medium text-ink-700 mb-1">{{ t('form_offer.delivery_terms') }}</span>
+        <textarea name="delivery_terms" required rows="3" class="w-full px-3 py-2 rounded-md border border-border-subtle focus:border-primary focus:outline-none" placeholder="{{ t('form_offer.delivery_terms_placeholder') }}"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <div id="form-error" class="hidden rounded-md border border-red-200 bg-red-50 text-red-800 p-3 text-sm"></div>
+
+  <div class="flex justify-end gap-3 sticky bottom-4">
+    <button type="submit" class="px-5 py-2.5 rounded-md bg-primary text-white font-medium hover:bg-primary-dark shadow-elev2">{{ t('form.submit') }}</button>
+  </div>
+</form>
+</div>
+{% endblock %}

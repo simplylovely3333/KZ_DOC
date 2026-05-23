@@ -1,0 +1,243 @@
+@page {
+  size: A4;
+  margin: 15mm 18mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DejaVu Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #000;
+}
+
+h1 {
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 14pt 0 8pt;
+}
+
+.notice {
+  font-size: 9pt;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 8pt;
+}
+
+.bank-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12pt;
+}
+
+.bank-table td {
+  border: 1px solid #000;
+  padding: 4pt 6pt;
+  vertical-align: top;
+}
+
+.bank-table .label {
+  font-size: 8.5pt;
+  color: #444;
+}
+
+.bank-table .receiver {
+  width: 55%;
+}
+
+.parties {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6pt 0 8pt;
+}
+
+.parties td {
+  padding: 2pt 0;
+  vertical-align: top;
+}
+
+.parties .role {
+  width: 22%;
+  font-weight: 600;
+}
+
+.basis {
+  margin: 4pt 0 10pt;
+}
+
+.items {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4pt;
+}
+
+.items th,
+.items td {
+  border: 1px solid #000;
+  padding: 4pt 6pt;
+}
+
+.items th {
+  background: #eee;
+  font-weight: 600;
+  font-size: 9.5pt;
+}
+
+.items td.num,
+.items td.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.items td.idx {
+  text-align: center;
+  width: 4%;
+}
+
+.items td.unit {
+  text-align: center;
+  width: 8%;
+}
+
+.totals {
+  margin-top: 6pt;
+  text-align: right;
+}
+
+.totals .row {
+  margin: 1pt 0;
+}
+
+.totals .grand {
+  font-weight: 700;
+  font-size: 11pt;
+  margin-top: 4pt;
+  border-top: 1px solid #000;
+  padding-top: 4pt;
+}
+
+.summary {
+  margin-top: 10pt;
+  font-size: 10pt;
+}
+
+.in-words {
+  margin-top: 4pt;
+  font-style: italic;
+}
+
+.signatures {
+  margin-top: 26pt;
+  page-break-inside: avoid;
+}
+
+.signatures .row {
+  margin-bottom: 18pt;
+}
+
+.signatures .line {
+  display: inline-block;
+  border-bottom: 1px solid #000;
+  min-width: 220pt;
+  margin: 0 8pt;
+}
+
+.signatures .stamp {
+  font-size: 9pt;
+  color: #444;
+  margin-left: 28pt;
+}
+
+.footer-note {
+  margin-top: 22pt;
+  font-size: 8.5pt;
+  color: #444;
+  border-top: 1px solid #ccc;
+  padding-top: 6pt;
+}
+
+/* Акт (Форма Р-1) */
+.form-mark {
+  text-align: right;
+  font-size: 8.5pt;
+  color: #444;
+  margin-bottom: 4pt;
+}
+
+.title-center {
+  text-align: center;
+  margin: 6pt 0 14pt;
+}
+
+.acceptance {
+  margin-top: 12pt;
+}
+
+.sign-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24pt;
+  page-break-inside: avoid;
+}
+
+.sign-table td {
+  width: 50%;
+  vertical-align: top;
+  padding: 0 12pt;
+}
+
+.role-label {
+  font-weight: 600;
+  margin-bottom: 16pt;
+}
+
+.sign-row {
+  margin-bottom: 8pt;
+}
+
+/* Оферта */
+.offer-place {
+  text-align: center;
+  margin-bottom: 14pt;
+}
+
+.offer-preamble {
+  text-align: justify;
+  margin-bottom: 12pt;
+}
+
+.offer-section {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 12pt 0 6pt;
+}
+
+.services {
+  margin: 4pt 0 4pt 18pt;
+  padding-left: 0;
+}
+
+.services li {
+  margin: 2pt 0;
+}
+
+.offer-reqs {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4pt;
+}
+
+.offer-reqs td {
+  border: 1px solid #000;
+  padding: 3pt 6pt;
+  vertical-align: top;
+}
+
+.offer-reqs .rlbl {
+  width: 32%;
+  background: #f4f4f4;
+  font-weight: 600;
+}

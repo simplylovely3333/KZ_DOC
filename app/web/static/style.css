@@ -1,0 +1,18 @@
+/* Tonkie hand-tuning поверх Tailwind. */
+
+input[type="date"] {
+  font-family: inherit;
+}
+
+input.uppercase {
+  text-transform: uppercase;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#toast {
+  z-index: 60;
+}
