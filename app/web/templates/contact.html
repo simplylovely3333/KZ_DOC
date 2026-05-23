@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{% if locale == 'en' %}Contact{% elif locale == 'kk' %}Байланыс{% else %}Контакты{% endif %} — IP Docs{% endblock %}
+{% block description %}{% if locale == 'en' %}Get in touch with IP Docs maintainers via GitHub Issues.{% elif locale == 'kk' %}IP Docs әзірлеушілерімен GitHub Issues арқылы байланысу.{% else %}Связаться с разработчиками IP Docs через GitHub Issues.{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-5 lg:px-10 py-12">
+  <a href="/" class="text-xs text-ink-400 hover:text-ink-700 mb-2 inline-flex items-center gap-1">{{ t('form.back') }}</a>
+
+  {% if locale == 'en' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Contact</h1>
+  <p class="text-base text-ink-500 mb-8">Bug reports, feature requests and questions are welcome.</p>
+  {% elif locale == 'kk' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Байланыс</h1>
+  <p class="text-base text-ink-500 mb-8">Қателер, ұсыныстар және сұрақтар қарсы алынады.</p>
+  {% else %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Контакты</h1>
+  <p class="text-base text-ink-500 mb-8">Багрепорты, идеи и вопросы приветствуются.</p>
+  {% endif %}
+
+  <div class="space-y-4">
+    <a href="https://github.com/simplylovely3333/KZ_DOC/issues" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-lg bg-white border border-border-subtle p-5 hover:border-primary hover:shadow-elev2 transition">
+      <svg class="w-10 h-10 text-ink-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <div class="flex-1">
+        <div class="font-semibold text-ink-700">GitHub Issues</div>
+        <div class="text-sm text-ink-500">github.com/simplylovely3333/KZ_DOC/issues</div>
+      </div>
+      <svg class="w-5 h-5 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+    </a>
+
+    <a href="https://github.com/simplylovely3333/KZ_DOC" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-lg bg-white border border-border-subtle p-5 hover:border-primary hover:shadow-elev2 transition">
+      <div class="w-10 h-10 rounded-md bg-surface-low text-primary inline-flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+      </div>
+      <div class="flex-1">
+        {% if locale == 'en' %}
+        <div class="font-semibold text-ink-700">Source code</div>
+        <div class="text-sm text-ink-500">Pull requests welcome. MIT licensed.</div>
+        {% elif locale == 'kk' %}
+        <div class="font-semibold text-ink-700">Бастапқы код</div>
+        <div class="text-sm text-ink-500">Pull request қарсы алынады. MIT лицензиясы.</div>
+        {% else %}
+        <div class="font-semibold text-ink-700">Исходный код</div>
+        <div class="text-sm text-ink-500">Pull request'ы приветствуются. MIT лицензия.</div>
+        {% endif %}
+      </div>
+      <svg class="w-5 h-5 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+    </a>
+  </div>
+
+  <div class="mt-10 rounded-lg bg-surface-low p-5 text-sm text-ink-500 leading-relaxed">
+    {% if locale == 'en' %}
+    <strong class="text-ink-700">Important:</strong> we cannot give legal or accounting advice. For questions about a specific document's acceptance by your client's accountant, check with a qualified accountant or tax advisor.
+    {% elif locale == 'kk' %}
+    <strong class="text-ink-700">Маңызды:</strong> біз заңды немесе бухгалтерлік кеңес бере алмаймыз. Нақты құжатты тапсырыс берушінің бухгалтері қабылдауы туралы сұрақтарды білікті бухгалтер немесе салық кеңесшісінен сұраңыз.
+    {% else %}
+    <strong class="text-ink-700">Важно:</strong> мы не даём юридических и бухгалтерских консультаций. По вопросам приёма конкретного документа бухгалтерией заказчика обратитесь к квалифицированному бухгалтеру или налоговому консультанту.
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

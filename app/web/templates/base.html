@@ -81,9 +81,9 @@
         {{ t('footer.copyright') }}
       </div>
       <div class="flex flex-wrap gap-x-5 gap-y-1 items-center">
-        <a href="#" class="hover:text-ink">{{ t('footer.terms') }}</a>
-        <a href="#" class="hover:text-ink">{{ t('footer.privacy') }}</a>
-        <a href="#" class="hover:text-ink">{{ t('footer.contact') }}</a>
+        <a href="/terms" class="hover:text-ink">{{ t('footer.terms') }}</a>
+        <a href="/privacy" class="hover:text-ink">{{ t('footer.privacy') }}</a>
+        <a href="/contact" class="hover:text-ink">{{ t('footer.contact') }}</a>
         <span class="text-ink-400">·</span>
         {% for code in locales %}
         <a href="/lang/{{ code }}" class="hover:text-ink {% if locale == code %}underline text-ink-700{% endif %}">{{ t('meta.lang_label_' ~ code) }}</a>

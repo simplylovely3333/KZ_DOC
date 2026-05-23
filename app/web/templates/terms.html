@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{% if locale == 'en' %}Terms of Service{% elif locale == 'kk' %}Қызмет шарттары{% else %}Условия использования{% endif %} — IP Docs{% endblock %}
+{% block description %}{% if locale == 'en' %}IP Docs terms of service: free service, no warranty, legal validity depends on signatures.{% elif locale == 'kk' %}IP Docs қызмет шарттары: тегін қызмет, кепілдік жоқ.{% else %}Условия использования IP Docs: бесплатный сервис без гарантий, юридическая сила — после подписания.{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-5 lg:px-10 py-12">
+  <a href="/" class="text-xs text-ink-400 hover:text-ink-700 mb-2 inline-flex items-center gap-1">{{ t('form.back') }}</a>
+
+  {% if locale == 'en' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Terms of Service</h1>
+  <p class="text-sm text-ink-400 mb-8">Last updated: 23 May 2026</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">1. What this service does</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs is a free utility that generates PDF documents (invoice for payment, work act in Form R-1, public service contract) for individual entrepreneurs in Kazakhstan. The PDFs are rendered on demand and not stored on the server.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">2. Legal validity</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">A generated PDF is a template. It becomes a legally binding document only when properly signed by both parties (and, where applicable, stamped). Our Work Act follows the structure mandated by Order № 562 of the Ministry of Finance of the Republic of Kazakhstan, but the legal force is provided by signatures, not by our service.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">3. Not affiliated with the state</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs is a private project and is not affiliated with the State Revenue Committee (КГД РК), the Ministry of Finance, or any other government agency. The service does not replace the state ESF system at <a class="underline" href="https://esf.gov.kz">esf.gov.kz</a> for VAT-registered entities.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">4. User responsibility</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">You are solely responsible for the accuracy of the data you enter (counterparty details, amounts, descriptions). The service performs basic format validation (IIN/BIN checksum, IIK IBAN, BIC structure) but cannot verify the truthfulness of the data.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">5. As-is</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">The service is provided "as-is", without any warranty of fitness for a particular purpose, uptime or document acceptance by third parties. We may modify, suspend, or discontinue the service at any time.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">6. Rate limits and fair use</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">PDF generation is rate-limited to 10 documents per minute per IP. Automated scraping, mass generation or attempts to disrupt the service are prohibited.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">7. License</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">The source code is released under the MIT License. See <a class="underline" href="https://github.com/simplylovely3333/KZ_DOC">github.com/simplylovely3333/KZ_DOC</a>.</p>
+
+  {% elif locale == 'kk' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Қызмет шарттары</h1>
+  <p class="text-sm text-ink-400 mb-8">Соңғы жаңарту: 2026 ж. 23 мамыр</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">1. Қызмет не істейді</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs — Қазақстан жеке кәсіпкерлеріне арналған PDF құжаттарын (төлем шоты, Р-1 нысаны бойынша орындалған жұмыс актісі, жариялы қызмет көрсету шарты) жасайтын тегін қызмет. PDF файлдар сұраныс бойынша жасалады және серверде сақталмайды.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">2. Заңды күші</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Жасалған PDF — бұл үлгі. Ол тек тараптар тиісті түрде қол қойғаннан кейін (қажет болса, мөр басылғаннан кейін) заңды күшке енеді. Біздің акт ҚР Қаржы министрлігінің № 562 бұйрығы бойынша құрылымға сәйкес, бірақ заңды күшті тараптардың қолдары береді.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">3. Мемлекетпен байланысты емес</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs — жеке жоба, ҚР Мемлекеттік кірістер комитетімен, Қаржы министрлігімен немесе басқа мемлекеттік органмен байланысты емес. Қызмет ҚҚС төлеушілер үшін мемлекеттік ЭШФ жүйесін (<a class="underline" href="https://esf.gov.kz">esf.gov.kz</a>) алмастырмайды.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">4. Пайдаланушы жауапкершілігі</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Енгізген деректердің (контрагент деректемелері, сомалар, сипаттамалар) дұрыстығына сіз жалғыз жауапты боласыз. Сервис негізгі формат валидациясын жасайды (ЖСН/БСН бақылау цифры, ЖСК IBAN, БСК құрылымы), бірақ деректердің ақиқаттығын тексере алмайды.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">5. Кепілдіктерсіз</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Қызмет «as-is» қалпында ұсынылады, кез келген кепілдіктерсіз. Қызметті кез келген уақытта өзгертуге, тоқтатуға немесе тоқтатуға болады.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">6. Шектеулер</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">PDF жасау IP-ге минутына 10 құжатпен шектелген. Автоматтандырылған scraping, жаппай жасау немесе қызметті бұзу әрекеттері тыйым салынған.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">7. Лицензия</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Бастапқы код MIT лицензиясы бойынша шығарылады: <a class="underline" href="https://github.com/simplylovely3333/KZ_DOC">github.com/simplylovely3333/KZ_DOC</a>.</p>
+
+  {% else %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Условия использования</h1>
+  <p class="text-sm text-ink-400 mb-8">Последнее обновление: 23 мая 2026 г.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">1. Что делает сервис</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs — это бесплатная утилита, которая генерирует PDF-документы (счёт на оплату, акт выполненных работ по Форме Р-1, договор-оферта) для индивидуальных предпринимателей Казахстана. PDF создаются по запросу и не сохраняются на сервере.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">2. Юридическая сила</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Сгенерированный PDF — это шаблон. Он становится юридически значимым документом только после надлежащего подписания сторонами (и, где применимо, проставления печатей). Наш акт следует структуре, утверждённой приказом № 562 Министерства финансов РК, но юридическую силу обеспечивают подписи, а не наш сервис.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">3. Не государственный сервис</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">IP Docs — частный проект, не аффилирован с КГД РК, Министерством финансов или другим государственным органом. Сервис не заменяет государственную ИС ЭСФ на <a class="underline" href="https://esf.gov.kz">esf.gov.kz</a> для плательщиков НДС.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">4. Ответственность пользователя</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Вы единолично отвечаете за корректность введённых данных (реквизиты контрагентов, суммы, описания). Сервис выполняет базовую валидацию формата (checksum ИИН/БИН, IBAN ИИК, структура БИК), но не может проверить достоверность данных.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">5. Без гарантий</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Сервис предоставляется «как есть», без каких-либо гарантий пригодности, доступности или принятия документов третьими сторонами. Мы можем изменить, приостановить или прекратить работу сервиса в любой момент.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">6. Ограничения и честное использование</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Генерация PDF ограничена 10 документами в минуту на один IP. Автоматический скрапинг, массовая генерация или попытки нарушить работу сервиса запрещены.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">7. Лицензия</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Исходный код опубликован под лицензией MIT: <a class="underline" href="https://github.com/simplylovely3333/KZ_DOC">github.com/simplylovely3333/KZ_DOC</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

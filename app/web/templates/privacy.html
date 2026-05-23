@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{% if locale == 'en' %}Privacy Policy{% elif locale == 'kk' %}Құпиялылық саясаты{% else %}Политика конфиденциальности{% endif %} — IP Docs{% endblock %}
+{% block description %}{% if locale == 'en' %}IP Docs privacy policy: no user data stored, no third-party tracking.{% elif locale == 'kk' %}IP Docs құпиялылық саясаты: пайдаланушы деректері сақталмайды.{% else %}Политика конфиденциальности IP Docs: данные пользователей не сохраняются.{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-5 lg:px-10 py-12 prose-legal">
+  <a href="/" class="text-xs text-ink-400 hover:text-ink-700 mb-2 inline-flex items-center gap-1">{{ t('form.back') }}</a>
+
+  {% if locale == 'en' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Privacy Policy</h1>
+  <p class="text-sm text-ink-400 mb-8">Last updated: 23 May 2026</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">What we collect</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Nothing personal. The service does not have user accounts and does not require any registration. All counterparty details you enter live exclusively in your browser's <code>localStorage</code> and never leave it until you press "Download PDF".</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">What happens at PDF generation</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">When you click "Download PDF", the form contents are sent to our server, used once to render the document, and immediately discarded. We do not write your IIN, BIN, IIK or any counterparty details to logs, files or any database. The PDF is returned to you and not stored.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Server logs</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">For abuse protection, our hosting provider (Render.com, USA) logs HTTP request lines: timestamp, IP, request path and HTTP status. These logs do not contain request bodies. They are retained for up to 30 days.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Third parties</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">The page loads two CDN resources at render time: Tailwind CSS from <a class="underline" href="https://cdn.tailwindcss.com">cdn.tailwindcss.com</a> and the Inter font from <a class="underline" href="https://fonts.google.com">fonts.google.com</a>. We do not use analytics, tracking pixels or third-party cookies.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Cookies</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">The only cookie set by this site is <code>lang</code> — it remembers which UI language you chose (ru/en/kk). Lifetime: 1 year. You can clear it any time in your browser settings.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Your rights</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Since we don't store personal data, there is nothing for us to delete, export or correct. To remove the data we generated for you locally, clear <code>localStorage</code> in your browser settings.</p>
+
+  {% elif locale == 'kk' %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Құпиялылық саясаты</h1>
+  <p class="text-sm text-ink-400 mb-8">Соңғы жаңарту: 2026 ж. 23 мамыр</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">Біз нені жинаймыз</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Ештеңе жеке емес. Сервисте пайдаланушы тіркелгілері жоқ және тіркелу қажет емес. Енгізілген деректемелер браузеріңіздің <code>localStorage</code>-ында ғана сақталады және «PDF жүктеу» дегенді басқанға дейін одан шықпайды.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">PDF жасау сәтінде не болады</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">«PDF жүктеу» дегенді басқан кезде форма мазмұны серверге жіберіледі, құжатты жасау үшін бір рет пайдаланылады және дереу жойылады. ЖСН/БСН/ЖСК және басқа деректемелерді біз журналдарда, файлдарда немесе деректер базасында сақтамаймыз.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Сервер журналдары</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Қорғаныс үшін біздің хостинг (Render.com, АҚШ) HTTP сұраныстарын журналдайды: уақыт белгісі, IP, сұраныс жолы және статус. Журналдарда сұраныс денесі жоқ. Сақтау мерзімі — 30 күнге дейін.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Үшінші тараптар</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Бет жүктелу кезінде екі CDN-ресурсын тартады: <a class="underline" href="https://cdn.tailwindcss.com">cdn.tailwindcss.com</a>-нен Tailwind CSS және <a class="underline" href="https://fonts.google.com">fonts.google.com</a>-нен Inter қарпі. Аналитика, трекинг пиксельдері және үшінші тарап cookies жоқ.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Cookies</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Сайт орнататын жалғыз cookie — <code>lang</code> — ол таңдалған тілді есте сақтайды (ru/en/kk). Қызмет ету мерзімі: 1 жыл.</p>
+
+  {% else %}
+  <h1 class="text-3xl font-semibold tracking-tightish text-ink-700 mb-2">Политика конфиденциальности</h1>
+  <p class="text-sm text-ink-400 mb-8">Последнее обновление: 23 мая 2026 г.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-8 mb-2">Какие данные мы собираем</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Никаких персональных. У сервиса нет личных кабинетов, регистрация не нужна. Реквизиты, которые вы вводите в форму, живут исключительно в <code>localStorage</code> вашего браузера и не покидают его до момента, когда вы нажимаете «Скачать PDF».</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Что происходит при генерации PDF</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">При нажатии «Скачать PDF» содержимое формы отправляется на наш сервер, один раз используется для рендера документа и сразу же отбрасывается. Мы не пишем ваши ИИН, БИН, ИИК и реквизиты контрагентов в логи, файлы или какую-либо базу данных. PDF возвращается вам и не сохраняется на сервере.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Серверные логи</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Для защиты от злоупотреблений наш хостинг-провайдер (Render.com, США) ведёт стандартные логи HTTP-запросов: время, IP, путь и HTTP-статус. Тела запросов в логи не попадают. Срок хранения — до 30 дней.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Третьи стороны</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Страница подгружает два CDN-ресурса: Tailwind CSS с <a class="underline" href="https://cdn.tailwindcss.com">cdn.tailwindcss.com</a> и шрифт Inter с <a class="underline" href="https://fonts.google.com">fonts.google.com</a>. Аналитики, трекинг-пикселей и сторонних cookies нет.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Cookies</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Единственный cookie, который ставит сайт — это <code>lang</code>. В нём запоминается выбранный язык интерфейса (ru/en/kk). Срок жизни — 1 год. Очистить можно в настройках браузера в любой момент.</p>
+
+  <h2 class="text-lg font-semibold text-ink-700 mt-6 mb-2">Ваши права</h2>
+  <p class="text-sm text-ink-500 leading-relaxed">Поскольку мы не храним персональные данные, у нас нечего удалять, экспортировать или исправлять. Чтобы очистить данные, которые накопились локально, очистите <code>localStorage</code> в настройках браузера.</p>
+  {% endif %}
+</div>
+{% endblock %}

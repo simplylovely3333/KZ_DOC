@@ -123,6 +123,21 @@ async def page_offer(request: Request, i18n: dict[str, Any] = Depends(i18n_conte
     return _render_page(request, "offer_form.html", i18n, active="offer")
 
 
+@app.get("/privacy", response_class=HTMLResponse)
+async def page_privacy(request: Request, i18n: dict[str, Any] = Depends(i18n_context)) -> HTMLResponse:
+    return _render_page(request, "privacy.html", i18n, active="privacy")
+
+
+@app.get("/terms", response_class=HTMLResponse)
+async def page_terms(request: Request, i18n: dict[str, Any] = Depends(i18n_context)) -> HTMLResponse:
+    return _render_page(request, "terms.html", i18n, active="terms")
+
+
+@app.get("/contact", response_class=HTMLResponse)
+async def page_contact(request: Request, i18n: dict[str, Any] = Depends(i18n_context)) -> HTMLResponse:
+    return _render_page(request, "contact.html", i18n, active="contact")
+
+
 @app.get("/lang/{code}")
 async def set_lang(code: str, request: Request) -> RedirectResponse:
     target = request.headers.get("referer") or "/"

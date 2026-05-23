@@ -2,6 +2,9 @@
   "meta": {
     "title": "IP Docs — documents for Kazakhstan individual entrepreneurs",
     "description": "Professional invoices, work acts and service contracts for individual entrepreneurs in Kazakhstan. PDF in 30 seconds, no signup.",
+    "description_invoice": "Create an invoice for payment for a Kazakhstan IP in 30 seconds. PDF with bank details, line items and automatic VAT calculation. No signup.",
+    "description_act": "Generate a work act for a Kazakhstan IP using Form R-1 (Order № 562 of the MoF RK). Includes amount in words and signature lines.",
+    "description_offer": "Public service contract template for Kazakhstan IPs. Acceptance via payment. Free PDF, no signup.",
     "lang_label_ru": "Русский",
     "lang_label_en": "English",
     "lang_label_kk": "Қазақша"
@@ -13,7 +16,7 @@
     "create_cta": "Create Document"
   },
   "hero": {
-    "badge": "Compliant with KZ Tax Code 2024",
+    "badge": "Form R-1 compliant (MoF RK Order № 562)",
     "title_line1": "Generate Documents",
     "title_line2": "for your IP in Seconds",
     "body": "Professional <strong>Invoices</strong>, <strong>Work Acts</strong> and <strong>Service Contracts</strong> designed specifically for individual entrepreneurs in Kazakhstan. Fast, free, and trilingual.",
@@ -61,9 +64,10 @@
       "title": "Legally Compliant",
       "desc": "Templates updated regularly to match the latest Ministry of Finance standards."
     },
-    "trusted": {
-      "title": "Trusted by 5,000+ IPs",
-      "desc": "From freelance designers to logistics companies, IP Docs is the go-to utility for hassle-free paperwork in Kazakhstan."
+    "opensource": {
+      "title": "Open Source · No tracking",
+      "desc": "Full source code on GitHub. No analytics, no third-party cookies, no fingerprinting. The server logs only IP and request path to prevent abuse.",
+      "cta": "View source on GitHub"
     }
   },
   "faq": {
