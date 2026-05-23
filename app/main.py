@@ -1,8 +1,10 @@
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -19,6 +21,10 @@ from app.i18n import (
 )
 from app.pdf.generator import generate_act_pdf, generate_invoice_pdf, generate_offer_pdf
 from app.schemas import ActRequest, InvoiceRequest, OfferRequest
+from app.sensitive_logging import install_log_filters
+
+install_log_filters()
+logger = logging.getLogger("kz_docs")
 
 _WEB_DIR = Path(__file__).parent / "web"
 _TEMPLATES = Jinja2Templates(directory=str(_WEB_DIR / "templates"))
@@ -72,6 +78,28 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException) 
             request, "404.html", {**ctx, "active": ""}, status_code=404
         )
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """422 без 'input' и 'ctx' — там бы могли быть raw ИИН/ИИК."""
+    safe_errors = []
+    for err in exc.errors():
+        safe = {
+            "loc": err.get("loc", []),
+            "msg": err.get("msg", ""),
+            "type": err.get("type", ""),
+        }
+        safe_errors.append(safe)
+    return JSONResponse({"detail": safe_errors}, status_code=422)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Никаких tracebacks с сырыми значениями в логах/ответах. Лог-фильтр всё равно
+    маскирует, но дополнительно ловим исключения и отдаём generic 500."""
+    logger.error("Unhandled error on %s %s: %s", request.method, request.url.path, type(exc).__name__)
+    return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
 
 def _safe_filename(value: str) -> str:
